@@ -10,13 +10,16 @@ The Essen Folksong Collection as bundled with [music21](https://web.mit.edu/musi
 ## Notebooks
 | Notebook | What it does |
 |---|---|
-| `01_setup_and_data.ipynb` | Loads the corpus, splits it, checks interval sizes, and replicates von Hippel & Huron's (2000) Study 1 skip classification on the real melodies |
-| `02_...` | (next) pitch-based and interval-only Markov models |
+| `corpus_and_skip_replication.ipynb` | Loads the corpus, splits it, checks interval sizes, and replicates von Hippel & Huron's (2000) Study 1 skip classification on the real melodies |
+| `markov_models_skip_test.ipynb` | Trains the interval-only and range-aware Markov models, scores per-note surprise on the test melodies, and tests what each model expects after a skip |
+| `generated_melodies.ipynb` | Generates melodies from each model ("Markov twins") and checks whether they reproduce the corpus skip pattern and range |
+| `listener_ratings_schellenberg.ipynb` | Tests both models against Schellenberg's (1996) listener ratings of 120 continuation tones |
+| `listener_direction_vonhippel.ipynb` | Re-runs von Hippel's (2002) up/down prediction experiment on both models and compares them with 28 musicians |
 
 ## Run it
 ```bash
 pip install -r requirements.txt
-jupyter notebook 01_setup_and_data.ipynb
+jupyter notebook corpus_and_skip_replication.ipynb
 ```
 `data/essen_melodies.json` is a cache of the parsed corpus. Delete it to re-parse from music21 (about 4 minutes).
 
@@ -24,6 +27,9 @@ jupyter notebook 01_setup_and_data.ipynb
 ```
 src/essen.py    corpus loading, train/test split, intervals
 src/skips.py    von Hippel & Huron (2000) skip classification
+src/markov.py   the two variable-order Markov models and melody generation
+src/schellenberg.py  Schellenberg (1996) Exp. 1 fragments (transcribed) and listener ratings
+src/vonhippel2002.py von Hippel (2002) stimulus generator and musicians' results (read from his Fig. 1)
 data/           parsed corpus cache and the train/test split
 figures/        figures used in the paper
 ```
@@ -32,4 +38,5 @@ figures/        figures used in the paper
 - Pearce, M. T., & Wiggins, G. A. (2006). Expectation in melody: The influence of context and learning. *Music Perception*, 23(5), 377–405.
 - von Hippel, P., & Huron, D. (2000). Why do skips precede reversals? The effect of tessitura on melodic structure. *Music Perception*, 18(1), 59–85.
 - von Hippel, P. T. (2002). Melodic-expectation rules as learned heuristics. *Proceedings of the 7th International Conference on Music Perception and Cognition*, Sydney.
+- Schellenberg, E. G. (1996). Expectancy in melody: Tests of the implication-realization model. *Cognition*, 58, 75–125.
 - Huron, D. (2006). *Sweet Anticipation: Music and the Psychology of Expectation*. MIT Press.

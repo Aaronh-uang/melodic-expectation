@@ -67,3 +67,31 @@ def tally_table(counts):
         pct = 100 * r / (r + c) if (r + c) else float("nan")
         rows.append((kind, r, c, pct))
     return rows
+
+
+def model_skip_test(models, melodies, threshold=2):
+    """Compare what each model EXPECTS after a skip with what the melody DOES.
+
+    For every skip followed by a non-repeated note, records:
+      melody id, skip type, actual outcome (1 = reversed), and for each model
+      its expected share of reversal (probability on reversing / on moving).
+    Returns a list of dicts (one per skip), ready for pandas.
+    """
+    import numpy as np
+    from markov import iter_events, expected_reversal
+
+    rows = []
+    for mel in melodies:
+        median = statistics.median(mel["pitches"])
+        current = [p for seg in mel["segments"] for p in seg[:-1]]   # note each event starts on
+        for (prev, pos, nxt), p in zip(iter_events(mel), current):
+            if not prev or abs(prev[-1]) <= threshold or nxt == 0:
+                continue
+            last = prev[-1]
+            row = {"melody": mel["id"],
+                   "skip_type": classify_skip(p - last, p, median),
+                   "actual_reversal": float(np.sign(nxt) != np.sign(last))}
+            for name, model in models.items():
+                row[name] = expected_reversal(model, prev, pos)
+            rows.append(row)
+    return rows
