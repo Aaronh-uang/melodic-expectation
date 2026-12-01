@@ -1,8 +1,8 @@
-# Modeling Melodic Expectation with Statistical Learning
+# Learning the Wrong Rule: Why Listeners Expect Melodic Leaps to Reverse
 
 Code for my Music 108 (Music Perception & Cognition, UC Berkeley, Fall 2026) final project.
 
-**Thesis.** Melodies reverse after a leap only when the leap carries them away from the middle of their range, yet trained listeners expect a reversal after any leap (von Hippel & Huron 2000; von Hippel 2002). Statistical learning explains both. A learner that tracks where a melody sits in its range reproduces how melodies behave; a learner that tracks only intervals acquires the listeners' blanket reversal habit. When the two cues are separated, musicians predict melodic direction like the interval-only learner, even though listeners can draw on range information in other tasks (Schellenberg 1996).
+**Thesis.** Melodies reverse after a leap only when the leap carries them away from the middle of their range, yet trained listeners expect a reversal after any leap (von Hippel & Huron 2000; von Hippel 2002). Statistical learning explains both. A learner that tracks where a melody sits in its range reproduces how melodies behave; a learner that tracks only intervals acquires the listeners' blanket reversal habit. When the two cues are separated, musicians predict melodic direction like the interval-only learner, even though the range-aware learner better predicts listeners' ratings of continuation tones after small steps (using Schellenberg's 1996 data).
 
 ## Key results
 Two variable-order Markov models (order 3) are trained on the same melodies. The **interval-only** model sees the previous intervals; the **range-aware** model also sees where the current note sits relative to the running mean pitch.
@@ -34,6 +34,7 @@ The Essen Folksong Collection as bundled with [music21](https://web.mit.edu/musi
 pip install -r requirements.txt
 jupyter notebook corpus_and_skip_replication.ipynb
 ```
+Then run the other notebooks in the order listed above.
 `data/essen_melodies.json` is a cache of the parsed corpus. Delete it to re-parse from music21 (about 4 minutes).
 
 ## Layout
@@ -52,4 +53,5 @@ figures/        figures used in the paper
 - von Hippel, P., & Huron, D. (2000). Why do skips precede reversals? The effect of tessitura on melodic structure. *Music Perception*, 18(1), 59–85.
 - von Hippel, P. T. (2002). Melodic-expectation rules as learned heuristics. *Proceedings of the 7th International Conference on Music Perception and Cognition*, Sydney.
 - Schellenberg, E. G. (1996). Expectancy in melody: Tests of the implication-realization model. *Cognition*, 58, 75–125.
+- Meng, X.-L., Rosenthal, R., & Rubin, D. B. (1992). Comparing correlated correlation coefficients. *Psychological Bulletin*, 111(1), 172–175.
 - Huron, D. (2006). *Sweet Anticipation: Music and the Psychology of Expectation*. MIT Press.
